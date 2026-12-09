@@ -9,5 +9,35 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-200901-FB95-HypereclecticOneWallNonShortening",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Consider the static sector of the one-wall hypereclectic spin chain. Its elementary states are words of length $L$ with a fixed $3$ at the final site, exactly $M-1$ letters $2$, and exactly $L-M$ letters $1$. The level of a word is the number of ordered pairs of sites $i<j$ with a $2$ at $i$ and a $1$ at $j$. Write $W_S^{L,M}$ for the rational vector space spanned by the elementary states of level $S$, and set $d_S=\\dim_{\\mathbb Q} W_S^{L,M}$.\n\nLet $H$ send an elementary state to the sum of the states obtained by replacing one adjacent $21$ by $12$, with one term per eligible bond, and extend it linearly over $\\mathbb Q$. Each move lowers the level by one. For all natural numbers $L,M,S,k$ with $1\\le M\\le L$ and $0\\le k\\le S$, prove that the map $H^k:W_S^{L,M}\\to W_{S-k}^{L,M}$ has maximal rank.\n\n$$\n\\operatorname{rank}_{\\mathbb Q}\\!\\left(H^k\\colon W_S^{L,M}\\to W_{S-k}^{L,M}\\right)\n=\\min(d_S,d_{S-k}).\n$$",
+          "title": "Non-shortening conjecture for the one-wall hypereclectic spin chain",
+          "value": "Maximal rank fixes the kernel dimension of each restricted power. In the authors’ graded construction, it rules out Jordan strings terminating earlier than the level dimensions predict."
+        },
+        "zh": {
+          "statement": "考虑单壁超折衷自旋链的静态扇区。其基本态是长度为 $L$ 的字，末位固定为 $3$，其余位置恰有 $M-1$ 个 $2$ 和 $L-M$ 个 $1$。一个字的级别是满足第 $i$ 位为 $2$、第 $j$ 位为 $1$ 的位置对 $i<j$ 的个数。记 $W_S^{L,M}$ 为级别 $S$ 的基本态张成的有理向量空间，并令 $d_S=\\dim_{\\mathbb Q}W_S^{L,M}$。\n\n对一个基本态，令 $H$ 对每处相邻的 $21$ 各产生一项，将该处的 $21$ 换成 $12$，并取所得各项之和。将 $H$ 在 $\\mathbb Q$ 上线性延拓。每次交换恰使级别降低一。证明对所有满足 $1\\le M\\le L$ 和 $0\\le k\\le S$ 的自然数 $L,M,S,k$，映射 $H^k:W_S^{L,M}\\to W_{S-k}^{L,M}$ 的秩达到最大值。\n\n$$\n\\operatorname{rank}_{\\mathbb Q}\\!\\left(H^k\\colon W_S^{L,M}\\to W_{S-k}^{L,M}\\right)\n=\\min(d_S,d_{S-k}).\n$$",
+          "title": "单壁超折衷自旋链的 Jordan 块不缩短猜想",
+          "value": "最大秩确定了各次幂在分级空间之间的核维数。在原作者的分级构造中，这排除了 Jordan 链早于分级维数所预测的位置终止。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Changrim Ahn",
+          "Luke Corcoran",
+          "Matthias Staudacher"
+        ],
+        "locator": "arXiv:2112.04506v1, Appendix A, printed p. 24, Eqs. (A.2)–(A.4). See also §3, p. 7, and §3.2, pp. 10 and 12.",
+        "path": "README.md",
+        "prior_credit": "Ahn, Corcoran and Staudacher formulated Eq. (A.4) and reported numerical checks for top-state levels up to L = 30 and M = 6. The TrureTuring declaration D5.S3.Quantum.SpinChains.HypereclecticNonShortening.result proves the rank equality for all admissible parameters in the rational one-wall static sector.",
+        "revision": "0ac58817e559b7436acaf1ec668edea55505b46b",
+        "sha256": "39bc81ed50bb9cdc602b63b4e0bf3b1a5f70548271754a260af00a30fdc367d3"
+      },
+      "state": "preparing",
+      "target_digest": "580d21ce0f6c2ac0e9093962b553024853a20171198823f897d9c456e8d14b24"
+    }
+  }
 }
