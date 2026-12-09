@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At L = M = 1 the empty Boolean prefix represents the single state consisting of the wall.",
+      "clause": "one-wall-sector",
+      "conclusion": "Appending the final 3 gives a bijection from the sector’s Boolean words to the elementary states.",
+      "definitions": "The prefix has length L−1, true denotes 2, and the remaining L−M sites are false, denoting 1.",
+      "dependencies": "The sector is specified by a finite Boolean count. Its span uses the ordinary coordinate basis.",
+      "hypotheses": "The bounds 1 ≤ M ≤ L ensure that M−1 is a feasible count in the prefix.",
+      "nonvacuity": "At every admissible filling, arranging the ones before the twos gives an elementary state of level zero.",
+      "quantifiers": "The sector definitions apply uniformly to all natural L and M in the admissible range.",
+      "scope_and_credit": "The fixed wall and the sector counts follow Ahn, Corcoran and Staudacher, §2 and §3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The level is zero when fewer than two sites occur or all prefix letters are equal.",
+      "clause": "inversion-level",
+      "conclusion": "The resulting natural count equals the sum of j times the number of ones in the jth gap.",
+      "definitions": "Each true position contributes one for each later false position, exactly the inversion grading.",
+      "dependencies": "Counting the eligible pairs uses only the explicit finite word and comparisons on its sites.",
+      "hypotheses": "Both sites lie before the final wall. The comparison is strict in the usual site order.",
+      "nonvacuity": "The state 213 has its single ordered 2-before-1 pair. The state 123 has none.",
+      "quantifiers": "The two finite sums cover every ordered pair of prefix sites, with the guard enforcing i < j.",
+      "scope_and_credit": "This is the grading introduced in §3.2, specifically Ahn, Corcoran and Staudacher’s (3.18).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A level beyond (L−M)(M−1) has no generators, so its span has dimension zero.",
+      "clause": "level-space",
+      "conclusion": "The source dimension counts elementary basis states at that level, as in the paper.",
+      "definitions": "The span of the selected coordinate basis vectors gives W_S. Its rational finrank equals d_S.",
+      "dependencies": "The independent coordinate vectors come from Pi.basisFun, and the finite index type gives finite dimensions.",
+      "hypotheses": "The selected generators satisfy both the fixed count and the given inversion level.",
+      "nonvacuity": "The level-zero space contains the coordinate vector of the sorted word at each admissible filling.",
+      "quantifiers": "The construction takes a natural level S at each fixed admissible length and filling.",
+      "scope_and_credit": "The paper’s elementary basis is used over the rationals, where the integral matrix entries preserve the ranks.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When there is no bond, the operator is the empty sum. A word of level zero also has no eligible move.",
+      "clause": "adjacent-hamiltonian",
+      "conclusion": "Swapping adjacent 21 to 12 removes exactly that inversion and preserves the sector counts, so each summand lowers the level by one.",
+      "definitions": "At a target 12 coordinate the local map reads its swapped 21 predecessor, giving the forward 21 to 12 move on basis vectors.",
+      "dependencies": "The operator is assembled from linear coordinate maps and a finite sum of unit-weight terms.",
+      "hypotheses": "The coupling is one and the final 3 cannot participate in a 21 move, even at the periodic boundary.",
+      "nonvacuity": "With prefix 21 there is one eligible bond and its image is the basis state with prefix 12.",
+      "quantifiers": "The operator sums over every consecutive pair of prefix sites, with one term for each such bond.",
+      "scope_and_credit": "The direction comes from (2.3), with the fixed-wall unit normalization stated by the paper in §3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 the map is the identity. The boundary k = S lands in level zero.",
+      "clause": "quantified-restricted-power",
+      "conclusion": "The map has source level S and destination level S−k, with maximal rank asserted for each choice.",
+      "definitions": "Precomposing the kth power by the source subtype restricts inputs to W_S, and the grading places its image in W_(S−k).",
+      "dependencies": "The grading gives the claimed codomain after iterating the lowering action. The ambient inclusion preserves the image dimension.",
+      "hypotheses": "The length and filling bounds ensure the fixed one-wall sector, and k ≤ S makes S−k an ordinary nonnegative difference.",
+      "nonvacuity": "The parameter choice L = 3, M = 2, S = k = 1 gives a rank-one map between two nonzero spaces.",
+      "quantifiers": "Lean binds L, M, S and k universally. Natural k gives the lower bound, and k ≤ S gives the upper bound.",
+      "scope_and_credit": "Appendix A introduces the matrix at a level with d_S > d_{S+1} to construct new Jordan chains. By the symmetry and unimodality of the level dimensions in (3.23)–(3.26), any level S of positive dimension has a highest level T of the same dimension, with T >= S and d_T > d_{T+1}. If (A.4) holds at T for all powers, H^(T−S) is an isomorphism onto W_S, and precomposition by it identifies the rank at S and power k with the rank at T and power T−S+k. Thus the all-level formulation also follows from the top-level reading of (A.4), with zero spaces and the identity power understood.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero source or zero destination forces rank zero. With k = 0 the minimum is the unchanged level dimension.",
+      "clause": "maximal-rank",
+      "conclusion": "The equality matches (A.4) by symmetry of min. The existence of a nonzero kernel in (A.3) depends on this rank.",
+      "definitions": "The finrank of the range is the rank of the matrix in elementary bases. The right side uses the two level dimensions.",
+      "dependencies": "Codomain inclusion preserves rank, and integral matrix entries preserve the highest order of a nonzero minor over the rationals and complexes.",
+      "hypotheses": "The range is computed over the rationals for the power acting on the specified source level.",
+      "nonvacuity": "The nonempty example 213 to 123 has rank one and the displayed minimum is one.",
+      "quantifiers": "One equality is asserted for each tuple admitted by the target’s universally quantified conditions.",
+      "scope_and_credit": "Appendix A records this equality as the authors’ conjecture with bounded numerical tests. The TrureTuring declaration provides the later rational proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For zero or one prefix site the bond index is empty, with only the level-zero basis state at an admissible filling.",
+      "clause": "normalization-and-boundary",
+      "conclusion": "The target evaluates the kth power also at k = 0, where it reduces to the identity on the source level.",
+      "definitions": "The wall is outside the prefix, each bond term has coefficient one, and the span of an empty generating family is zero.",
+      "dependencies": "The conventions follow from the explicit finite sum, the submodule span and the unit of the endomorphism monoid.",
+      "hypotheses": "When there are N = L−1 prefix sites, the index Fin (N−1) selects exactly the internal bonds.",
+      "nonvacuity": "At L = M = 1 and S = k = 0 the single wall gives a one-dimensional source and image.",
+      "quantifiers": "The endpoint fillings and zeroth power are included by the universally quantified implication.",
+      "scope_and_credit": "The normalization is specified in §3. The identity and zero-space conventions make the boundary cases of the frozen claim explicit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cb163c8486f74fe027176a75ac519aa39632dc9fd43f25c1d0569985ade7bc18",
+  "repository": "lean4human/L4H-20261209-200901-FB95-HypereclecticOneWallNonShortening",
+  "reviewer_operation": "site-review-vJ1o0_W83Kf7zgmmKsnRwRdTvYbZ7EHUj5_uKM4wXJk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and target cover the elementary sector, inversion level, basis dimension, unit moves, direction of every power and maximal-rank equality. Appendix A gives the matrix and rank condition, while §2 and §3 give the operator and the grading. Appendix A introduces the matrix at a level with d_S > d_{S+1} to construct new Jordan chains. By the symmetry and unimodality of the level dimensions in (3.23)–(3.26), any level S of positive dimension has a highest level T of the same dimension, with T >= S and d_T > d_{T+1}. If (A.4) holds at T for all powers, H^(T−S) is an isomorphism onto W_S, and precomposition by it identifies the rank at S and power k with the rank at T and power T−S+k. Thus the all-level formulation also follows from the top-level reading of (A.4), with zero spaces and the identity power understood. The matrix has integer entries in the stated bases, so its rank over the rationals agrees with its rank over the complexes by nonzero minors. The later TrureTuring result and the authors’ numerical evidence have separate attribution.",
+  "source_digest": "39bc81ed50bb9cdc602b63b4e0bf3b1a5f70548271754a260af00a30fdc367d3",
+  "target_id": "proposition"
+}
