@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Its elementary states are words of length $L$ with a fixed $3$ at the final site, exactly $M-1$ letters $2$, and exactly $L-M$ letters $1$.",
+      "id": "one-wall-sector",
+      "lean_fragment": "/-- A Boolean word encodes the letters before the fixed final wall. `true` denotes 2. -/\ndef OneWallHypereclectic.twos {N : ℕ} (w : Fin N → Bool) : ℕ :=\n  ∑ i : Fin N, if w i then 1 else 0\n\n/-- The level counts the pairs in which a 2 precedes a 1. -/\ndef OneWallHypereclectic.level {N : ℕ} (w : Fin N → Bool) : ℕ :=\n  ∑ i : Fin N, ∑ j : Fin N, if i < j ∧ w i = true ∧ w j = false then 1 else 0\n\ndef OneWallHypereclectic.sector (L M : ℕ) : Set (Fin (L - 1) → Bool) :=\n  {w | OneWallHypereclectic.twos w = M - 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The level of a word is the number of ordered pairs of sites $i<j$ with a $2$ at $i$ and a $1$ at $j$.",
+      "id": "inversion-level",
+      "lean_fragment": "/-- The level counts the pairs in which a 2 precedes a 1. -/\ndef OneWallHypereclectic.level {N : ℕ} (w : Fin N → Bool) : ℕ :=\n  ∑ i : Fin N, ∑ j : Fin N, if i < j ∧ w i = true ∧ w j = false then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $W_S^{L,M}$ for the rational vector space spanned by the elementary states of level $S$, and set $d_S=\\dim_{\\mathbb Q} W_S^{L,M}$.",
+      "id": "level-space",
+      "lean_fragment": "/-- The level space is spanned by the elementary word basis vectors in the sector. -/\ndef OneWallHypereclectic.W (L M S : ℕ) : Submodule ℚ ((Fin (L - 1) → Bool) → ℚ) :=\n  Submodule.span ℚ ((Pi.basisFun ℚ (Fin (L - 1) → Bool)) ''\n    {w | w ∈ OneWallHypereclectic.sector L M ∧ OneWallHypereclectic.level w = S})",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $H$ send an elementary state to the sum of the states obtained by replacing one adjacent $21$ by $12$, with one term per eligible bond, and extend it linearly over $\\mathbb Q$. Each move lowers the level by one.",
+      "id": "adjacent-hamiltonian",
+      "lean_fragment": "/-- At a target word with 12 on the bond, take the coordinate of its 21 predecessor. -/\nprivate def OneWallHypereclectic.localH {N : ℕ} (a b : Fin N) :\n    Module.End ℚ ((Fin N → Bool) → ℚ) := by\n  exact {\n    toFun v w :=\n      if w a = false ∧ w b = true then\n        v (((Equiv.swap a b).arrowCongr (Equiv.refl Bool)) w)\n      else 0\n    map_add' v u := by\n      ext w\n      by_cases hc : w a = false ∧ w b = true <;> simp [hc]\n    map_smul' c v := by\n      ext w\n      by_cases hc : w a = false ∧ w b = true <;> simp [hc]\n  }\n\nprivate def OneWallHypereclectic.Hbin (N : ℕ) : Module.End ℚ ((Fin N → Bool) → ℚ) :=\n  ∑ p : Fin (N - 1),\n    OneWallHypereclectic.localH (⟨p, by omega⟩ : Fin N) (⟨(p : ℕ) + 1, by omega⟩ : Fin N)\n\n/-- Sum the unit-coefficient adjacent moves on the sites before the wall. -/\ndef OneWallHypereclectic.H (L _M : ℕ) : Module.End ℚ ((Fin (L - 1) → Bool) → ℚ) :=\n  OneWallHypereclectic.Hbin (L - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For all natural numbers $L,M,S,k$ with $1\\le M\\le L$ and $0\\le k\\le S$, prove that the map $H^k:W_S^{L,M}\\to W_{S-k}^{L,M}$ has maximal rank.",
+      "id": "quantified-restricted-power",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ L M : ℕ, 1 ≤ M → M ≤ L → ∀ S k : ℕ, k ≤ S →\n    Module.finrank ℚ (LinearMap.range\n      ((OneWallHypereclectic.H L M ^ k).comp (OneWallHypereclectic.W L M S).subtype)) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\operatorname{rank}_{\\mathbb Q}\\!\\left(H^k\\colon W_S^{L,M}\\to W_{S-k}^{L,M}\\right)\n=\\min(d_S,d_{S-k}).\n$$",
+      "id": "maximal-rank",
+      "lean_fragment": "    Module.finrank ℚ (LinearMap.range\n      ((OneWallHypereclectic.H L M ^ k).comp (OneWallHypereclectic.W L M S).subtype)) =\n      min (Module.finrank ℚ (OneWallHypereclectic.W L M S))\n        (Module.finrank ℚ (OneWallHypereclectic.W L M (S - k)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The single wall is fixed at site $L$ and the coupling is normalized to $1$. The adjacent bonds are among the first $L-1$ sites. A level with no elementary states gives the zero space, and $H^0$ is the identity.",
+      "id": "normalization-and-boundary",
+      "lean_fragment": "private def OneWallHypereclectic.Hbin (N : ℕ) : Module.End ℚ ((Fin N → Bool) → ℚ) :=\n  ∑ p : Fin (N - 1),\n    OneWallHypereclectic.localH (⟨p, by omega⟩ : Fin N) (⟨(p : ℕ) + 1, by omega⟩ : Fin N)\n\n/-- Sum the unit-coefficient adjacent moves on the sites before the wall. -/\ndef OneWallHypereclectic.H (L _M : ℕ) : Module.End ℚ ((Fin (L - 1) → Bool) → ℚ) :=\n  OneWallHypereclectic.Hbin (L - 1)\n\n/-- Ahn–Corcoran–Staudacher, arXiv:2112.04506v1, Appendix A, Eq. (A.4). -/\ndef wishpool_target_prop : Prop :=\n  ∀ L M : ℕ, 1 ≤ M → M ≤ L → ∀ S k : ℕ, k ≤ S →\n    Module.finrank ℚ (LinearMap.range\n      ((OneWallHypereclectic.H L M ^ k).comp (OneWallHypereclectic.W L M S).subtype)) =\n      min (Module.finrank ℚ (OneWallHypereclectic.W L M S))\n        (Module.finrank ℚ (OneWallHypereclectic.W L M (S - k)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0ac58817e559b7436acaf1ec668edea55505b46b",
+  "reading": {
+    "en": {
+      "contribution": "This formalization makes the word basis, inversion grading, unit-coefficient Hamiltonian and image dimension explicit for each admissible source level and power in the rational one-wall static sector.",
+      "credit": "Changrim Ahn, Luke Corcoran and Matthias Staudacher conjectured maximal rank in Appendix A, Equation (A.4), of arXiv:2112.04506v1 and reported numerical checks. The separately cited TrureTuring result proves the rational one-wall rank statement.",
+      "motivation": "In the paper’s graded construction, ranks of powers of the Hamiltonian determine the kernel dimensions that govern where Jordan chains can end.",
+      "statement": "Consider the static sector of the one-wall hypereclectic spin chain. Its elementary states are words of length $L$ with a fixed $3$ at the final site, exactly $M-1$ letters $2$, and exactly $L-M$ letters $1$. The level of a word is the number of ordered pairs of sites $i<j$ with a $2$ at $i$ and a $1$ at $j$. Write $W_S^{L,M}$ for the rational vector space spanned by the elementary states of level $S$, and set $d_S=\\dim_{\\mathbb Q} W_S^{L,M}$.\n\nLet $H$ send an elementary state to the sum of the states obtained by replacing one adjacent $21$ by $12$, with one term per eligible bond, and extend it linearly over $\\mathbb Q$. Each move lowers the level by one. For all natural numbers $L,M,S,k$ with $1\\le M\\le L$ and $0\\le k\\le S$, prove that the map $H^k:W_S^{L,M}\\to W_{S-k}^{L,M}$ has maximal rank.\n\n$$\n\\operatorname{rank}_{\\mathbb Q}\\!\\left(H^k\\colon W_S^{L,M}\\to W_{S-k}^{L,M}\\right)\n=\\min(d_S,d_{S-k}).\n$$",
+      "title": "Non-shortening conjecture for the one-wall hypereclectic spin chain"
+    },
+    "zh": {
+      "contribution": "形式化明确给出字基、逆序对分级、单位系数哈密顿量及像空间维数，并对有理数域的单壁静态扇区中每个合法起始级别和幂次陈述秩等式。",
+      "credit": "Changrim Ahn、Luke Corcoran 和 Matthias Staudacher 在 arXiv:2112.04506v1 附录 A 式 (A.4) 提出最大秩猜想，并报告数值检查。另列的 TrureTuring 声明证明有理数域上的单壁命题。",
+      "motivation": "论文按级别构造 Jordan 链。哈密顿量各次幂在分级空间之间的秩决定其核维数，从而约束链何时终止。",
+      "statement": "考虑单壁超折衷自旋链的静态扇区。其基本态是长度为 $L$ 的字，末位固定为 $3$，其余位置恰有 $M-1$ 个 $2$ 和 $L-M$ 个 $1$。一个字的级别是满足第 $i$ 位为 $2$、第 $j$ 位为 $1$ 的位置对 $i<j$ 的个数。记 $W_S^{L,M}$ 为级别 $S$ 的基本态张成的有理向量空间，并令 $d_S=\\dim_{\\mathbb Q}W_S^{L,M}$。\n\n对一个基本态，令 $H$ 对每处相邻的 $21$ 各产生一项，将该处的 $21$ 换成 $12$，并取所得各项之和。将 $H$ 在 $\\mathbb Q$ 上线性延拓。每次交换恰使级别降低一。证明对所有满足 $1\\le M\\le L$ 和 $0\\le k\\le S$ 的自然数 $L,M,S,k$，映射 $H^k:W_S^{L,M}\\to W_{S-k}^{L,M}$ 的秩达到最大值。\n\n$$\n\\operatorname{rank}_{\\mathbb Q}\\!\\left(H^k\\colon W_S^{L,M}\\to W_{S-k}^{L,M}\\right)\n=\\min(d_S,d_{S-k}).\n$$",
+      "title": "单壁超折衷自旋链的 Jordan 块不缩短猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-200901-FB95-HypereclecticOneWallNonShortening",
+  "review_scope": {
+    "boundary_cases": "The empty prefix at L = M = 1, the monochromatic prefixes at M = 1 or M = L, the empty bond sum for at most one site before the wall, all empty levels and k = 0 are covered.",
+    "correspondence": {
+      "conclusion": "The dimension of the image of H^k on the source level equals the smaller of the source and target level dimensions. Source-first ordering inside min is equivalent to the ordering in (A.4).",
+      "correspondence": "Lean stores the image in the ambient rational word space. Every image vector lies in the stated destination level, and its codomain inclusion preserves dimension. Matrices in the elementary bases have integer entries, so the rank is the same over the rational and complex numbers by the nonzero-minor criterion.",
+      "definitions": "The final 3 and the counts of 1 and 2 come from (2.7) and §3. The grading counts a 2 before a 1 as in (3.18). Equations (2.3), (2.6) and (3.19) give the directed unit moves, and (3.14)–(3.15) give the level spaces and lowering action.",
+      "hypotheses": "The fixed final wall gives K = 1 with 1 ≤ M ≤ L. The map goes down k levels, with natural S and 0 ≤ k ≤ S. Empty levels are zero spaces, and the zeroth power is the identity.",
+      "reviewer": "site-review-vJ1o0_W83Kf7zgmmKsnRwRdTvYbZ7EHUj5_uKM4wXJk",
+      "scope": "Appendix A introduces the matrix at a level with d_S > d_{S+1} to construct new Jordan chains. By the symmetry and unimodality of the level dimensions in (3.23)–(3.26), any level S of positive dimension has a highest level T of the same dimension, with T >= S and d_T > d_{T+1}. If (A.4) holds at T for all powers, H^(T−S) is an isomorphism onto W_S, and precomposition by it identifies the rank at S and power k with the rank at T and power T−S+k. Thus the all-level formulation also follows from the top-level reading of (A.4), with zero spaces and the identity power understood.",
+      "source_statement": "Appendix A, p. 24, (A.2) gives the matrix of the powered map, (A.3) gives its kernel equation, and (A.4) asserts its maximal rank. Section 3.2, p. 12, identifies unexpected shortening as the motivating gap."
+    },
+    "dependencies": "The target imports Mathlib and defines its own word counts, level spans and linear operator. Source correspondence uses (2.3), (2.6), §3, (3.14)–(3.26), and (A.2)–(A.4). The cited proof is a separate upstream result.",
+    "domains": "Natural L, M, S and k, with a rational finite-dimensional word-coordinate space; the basis is indexed by Boolean prefixes of length L−1 and the final wall is implicit.",
+    "nonvacuity": "For L = 3 and M = 2 the states 213 and 123 lie in levels 1 and 0, and the single eligible bond sends 213 to 123 with coefficient one.",
+    "preparer": "site-publication-0ac58817e559b7436acaf1ec668edea55505b46b",
+    "reviewer": "site-review-vJ1o0_W83Kf7zgmmKsnRwRdTvYbZ7EHUj5_uKM4wXJk",
+    "source_sha256": "39bc81ed50bb9cdc602b63b4e0bf3b1a5f70548271754a260af00a30fdc367d3",
+    "target_digest": "580d21ce0f6c2ac0e9093962b553024853a20171198823f897d9c456e8d14b24"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Changrim Ahn",
+      "Luke Corcoran",
+      "Matthias Staudacher"
+    ],
+    "locator": "arXiv:2112.04506v1, Appendix A, printed p. 24, Eqs. (A.2)–(A.4). See also §3, p. 7, and §3.2, pp. 10 and 12.",
+    "path": "README.md",
+    "prior_credit": "Ahn, Corcoran and Staudacher formulated Eq. (A.4) and reported numerical checks for top-state levels up to L = 30 and M = 6. The TrureTuring declaration D5.S3.Quantum.SpinChains.HypereclecticNonShortening.result proves the rank equality for all admissible parameters in the rational one-wall static sector.",
+    "revision": "0ac58817e559b7436acaf1ec668edea55505b46b",
+    "sha256": "39bc81ed50bb9cdc602b63b4e0bf3b1a5f70548271754a260af00a30fdc367d3"
+  },
+  "source_digest": "39bc81ed50bb9cdc602b63b4e0bf3b1a5f70548271754a260af00a30fdc367d3",
+  "sources": {
+    "README.md": {
+      "sha256": "39bc81ed50bb9cdc602b63b4e0bf3b1a5f70548271754a260af00a30fdc367d3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- A Boolean word encodes the letters before the fixed final wall. `true` denotes 2. -/\ndef OneWallHypereclectic.twos {N : ℕ} (w : Fin N → Bool) : ℕ :=\n  ∑ i : Fin N, if w i then 1 else 0\n\n/-- The level counts the pairs in which a 2 precedes a 1. -/\ndef OneWallHypereclectic.level {N : ℕ} (w : Fin N → Bool) : ℕ :=\n  ∑ i : Fin N, ∑ j : Fin N, if i < j ∧ w i = true ∧ w j = false then 1 else 0\n\ndef OneWallHypereclectic.sector (L M : ℕ) : Set (Fin (L - 1) → Bool) :=\n  {w | OneWallHypereclectic.twos w = M - 1}\n\n/-- The level space is spanned by the elementary word basis vectors in the sector. -/\ndef OneWallHypereclectic.W (L M S : ℕ) : Submodule ℚ ((Fin (L - 1) → Bool) → ℚ) :=\n  Submodule.span ℚ ((Pi.basisFun ℚ (Fin (L - 1) → Bool)) ''\n    {w | w ∈ OneWallHypereclectic.sector L M ∧ OneWallHypereclectic.level w = S})\n\n/-- At a target word with 12 on the bond, take the coordinate of its 21 predecessor. -/\nprivate def OneWallHypereclectic.localH {N : ℕ} (a b : Fin N) :\n    Module.End ℚ ((Fin N → Bool) → ℚ) := by\n  exact {\n    toFun v w :=\n      if w a = false ∧ w b = true then\n        v (((Equiv.swap a b).arrowCongr (Equiv.refl Bool)) w)\n      else 0\n    map_add' v u := by\n      ext w\n      by_cases hc : w a = false ∧ w b = true <;> simp [hc]\n    map_smul' c v := by\n      ext w\n      by_cases hc : w a = false ∧ w b = true <;> simp [hc]\n  }\n\nprivate def OneWallHypereclectic.Hbin (N : ℕ) : Module.End ℚ ((Fin N → Bool) → ℚ) :=\n  ∑ p : Fin (N - 1),\n    OneWallHypereclectic.localH (⟨p, by omega⟩ : Fin N) (⟨(p : ℕ) + 1, by omega⟩ : Fin N)\n\n/-- Sum the unit-coefficient adjacent moves on the sites before the wall. -/\ndef OneWallHypereclectic.H (L _M : ℕ) : Module.End ℚ ((Fin (L - 1) → Bool) → ℚ) :=\n  OneWallHypereclectic.Hbin (L - 1)\n\n/-- Ahn–Corcoran–Staudacher, arXiv:2112.04506v1, Appendix A, Eq. (A.4). -/\ndef wishpool_target_prop : Prop :=\n  ∀ L M : ℕ, 1 ≤ M → M ≤ L → ∀ S k : ℕ, k ≤ S →\n    Module.finrank ℚ (LinearMap.range\n      ((OneWallHypereclectic.H L M ^ k).comp (OneWallHypereclectic.W L M S).subtype)) =\n      min (Module.finrank ℚ (OneWallHypereclectic.W L M S))\n        (Module.finrank ℚ (OneWallHypereclectic.W L M (S - k)))\n",
+    "state": "preparing",
+    "target_digest": "580d21ce0f6c2ac0e9093962b553024853a20171198823f897d9c456e8d14b24"
+  },
+  "target_id": "proposition"
+}

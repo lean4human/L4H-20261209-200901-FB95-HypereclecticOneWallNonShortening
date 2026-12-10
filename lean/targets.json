@@ -24,6 +24,30 @@
           "value": "最大秩确定了各次幂在分级空间之间的核维数。在原作者的分级构造中，这排除了 Jordan 链早于分级维数所预测的位置终止。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty prefix at L = M = 1, the monochromatic prefixes at M = 1 or M = L, the empty bond sum for at most one site before the wall, all empty levels and k = 0 are covered.",
+        "correspondence": {
+          "conclusion": "The dimension of the image of H^k on the source level equals the smaller of the source and target level dimensions. Source-first ordering inside min is equivalent to the ordering in (A.4).",
+          "correspondence": "Lean stores the image in the ambient rational word space. Every image vector lies in the stated destination level, and its codomain inclusion preserves dimension. Matrices in the elementary bases have integer entries, so the rank is the same over the rational and complex numbers by the nonzero-minor criterion.",
+          "definitions": "The final 3 and the counts of 1 and 2 come from (2.7) and §3. The grading counts a 2 before a 1 as in (3.18). Equations (2.3), (2.6) and (3.19) give the directed unit moves, and (3.14)–(3.15) give the level spaces and lowering action.",
+          "hypotheses": "The fixed final wall gives K = 1 with 1 ≤ M ≤ L. The map goes down k levels, with natural S and 0 ≤ k ≤ S. Empty levels are zero spaces, and the zeroth power is the identity.",
+          "reviewer": "site-review-vJ1o0_W83Kf7zgmmKsnRwRdTvYbZ7EHUj5_uKM4wXJk",
+          "scope": "Appendix A introduces the matrix at a level with d_S > d_{S+1} to construct new Jordan chains. By the symmetry and unimodality of the level dimensions in (3.23)–(3.26), any level S of positive dimension has a highest level T of the same dimension, with T >= S and d_T > d_{T+1}. If (A.4) holds at T for all powers, H^(T−S) is an isomorphism onto W_S, and precomposition by it identifies the rank at S and power k with the rank at T and power T−S+k. Thus the all-level formulation also follows from the top-level reading of (A.4), with zero spaces and the identity power understood.",
+          "source_statement": "Appendix A, p. 24, (A.2) gives the matrix of the powered map, (A.3) gives its kernel equation, and (A.4) asserts its maximal rank. Section 3.2, p. 12, identifies unexpected shortening as the motivating gap."
+        },
+        "dependencies": "The target imports Mathlib and defines its own word counts, level spans and linear operator. Source correspondence uses (2.3), (2.6), §3, (3.14)–(3.26), and (A.2)–(A.4). The cited proof is a separate upstream result.",
+        "domains": "Natural L, M, S and k, with a rational finite-dimensional word-coordinate space; the basis is indexed by Boolean prefixes of length L−1 and the final wall is implicit.",
+        "evidence": {
+          "audit_sha256": "27f42a0814074a1be52e077b54d5660a551d3f86b8933533f12b0fb2a1df975f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cb163c8486f74fe027176a75ac519aa39632dc9fd43f25c1d0569985ade7bc18"
+        },
+        "nonvacuity": "For L = 3 and M = 2 the states 213 and 123 lie in levels 1 and 0, and the single eligible bond sends 213 to 123 with coefficient one.",
+        "preparer": "site-publication-0ac58817e559b7436acaf1ec668edea55505b46b",
+        "reviewer": "site-review-vJ1o0_W83Kf7zgmmKsnRwRdTvYbZ7EHUj5_uKM4wXJk",
+        "source_sha256": "39bc81ed50bb9cdc602b63b4e0bf3b1a5f70548271754a260af00a30fdc367d3",
+        "target_digest": "580d21ce0f6c2ac0e9093962b553024853a20171198823f897d9c456e8d14b24"
+      },
       "source": {
         "authors": [
           "Changrim Ahn",
@@ -36,7 +60,7 @@
         "revision": "0ac58817e559b7436acaf1ec668edea55505b46b",
         "sha256": "39bc81ed50bb9cdc602b63b4e0bf3b1a5f70548271754a260af00a30fdc367d3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "580d21ce0f6c2ac0e9093962b553024853a20171198823f897d9c456e8d14b24"
     }
   }
